@@ -6,6 +6,7 @@ import plan from '../../data/plan.json';
 import overrides from '../../data/overrides.json';
 
 import { branchKind, daysSince, frsIn } from './fr';
+import { layoutGraph, type GraphCommit, type GraphLayout } from './graph';
 import { GitHubError, gh, ghList, hasToken, rate } from './github';
 
 // ---------------------------------------------------------------- GitHub shapes (only what we read)
@@ -33,10 +34,33 @@ interface ApiPullDetail {
   additions: number;
   deletions: number;
 }
+interface ApiCommit {
+  sha: string;
+  html_url: string;
+  parents: { sha: string }[];
+  author: { login: string; avatar_url: string } | null;
+  commit: {
+    message: string;
+    committer: { date: string } | null;
+    author: { name: string; date: string } | null;
+  };
+}
 interface ApiCompare {
   ahead_by: number;
   behind_by: number;
-  commits: { commit: { committer: { date: string } | null; author: { date: string } | null } }[];
+  commits: ApiCommit[];
+}
+
+function toGraphCommit(c: ApiCommit): GraphCommit {
+  return {
+    sha: c.sha,
+    parents: c.parents.map((p) => p.sha),
+    message: c.commit.message.split(/\r?\n/)[0],
+    author: c.author?.login ?? c.commit.author?.name ?? 'unknown',
+    avatar: c.author?.avatar_url ? `${c.author.avatar_url}${c.author.avatar_url.includes('?') ? '&' : '?'}s=40` : null,
+    date: c.commit.committer?.date ?? c.commit.author?.date ?? new Date(0).toISOString(),
+    url: c.html_url,
+  };
 }
 interface ApiRuns {
   workflow_runs: { name: string; status: string; conclusion: string | null; html_url: string; updated_at: string }[];
@@ -104,6 +128,9 @@ export interface Snapshot {
   pulls: PullRow[];
   branches: BranchRow[];
   limited: boolean;
+  graph: GraphLayout;
+  /** Open branches whose commits could not be drawn (API budget). */
+  graphSkipped: number;
 }
 
 const staleLimit = () => Number(process.env.STALE_DAYS) || 7;
@@ -116,13 +143,21 @@ export async function buildSnapshot(repo: string): Promise<Snapshot> {
   const info = (await gh<ApiRepo>(`/repos/${repo}`)).data;
   const main = info.default_branch;
 
-  const [branchesApi, pullsApi, runs] = await Promise.all([
+  const [branchesApi, pullsApi, runs, mainCommits] = await Promise.all([
     ghList<ApiBranch>(`/repos/${repo}/branches`, 3),
     ghList<ApiPull>(`/repos/${repo}/pulls?state=all&sort=updated&direction=desc`, 4),
-    gh<ApiRuns>(`/repos/${repo}/actions/runs?branch=${encodeURIComponent(main)}&per_page=5`)
+    gh<ApiRuns>(`/repos/${repo}/actions/runs?branch=${encodeURIComponent(main)}&per_page=15`)
       .then((r) => r.data.workflow_runs)
       .catch(() => []),
+    gh<ApiCommit[]>(`/repos/${repo}/commits?sha=${encodeURIComponent(main)}&per_page=100`)
+      .then((r) => r.data)
+      .catch(() => [] as ApiCommit[]),
   ]);
+
+  // Everything the commit graph draws: the latest commits on main plus the commits each open branch has on top.
+  const graphCommits = new Map<string, GraphCommit>();
+  for (const c of mainCommits) graphCommits.set(c.sha, toGraphCommit(c));
+  const drawn = new Set<string>();
 
   let limited = false;
   let spent = 0;
@@ -209,6 +244,8 @@ export async function buildSnapshot(repo: string): Promise<Snapshot> {
         ).data;
         b.aheadBy = c.ahead_by;
         b.behindBy = c.behind_by;
+        for (const commit of c.commits) graphCommits.set(commit.sha, toGraphCommit(commit));
+        drawn.add(b.name);
         const last = c.commits[c.commits.length - 1]?.commit;
         b.lastCommit = last?.committer?.date ?? last?.author?.date ?? null;
         b.staleDays = daysSince(b.lastCommit, now);
@@ -242,7 +279,18 @@ export async function buildSnapshot(repo: string): Promise<Snapshot> {
     };
   });
 
-  const latest = runs.find((r) => r.status === 'completed') ?? runs[0];
+  // Branch tips, so the graph can label them.
+  const headsBySha = new Map<string, string[]>();
+  for (const b of branchesApi) {
+    if (b.name !== main && !drawn.has(b.name)) continue;
+    headsBySha.set(b.commit.sha, [...(headsBySha.get(b.commit.sha) ?? []), b.name]);
+  }
+  const graph = layoutGraph([...graphCommits.values()], headsBySha);
+  const graphSkipped = needsDetail.filter((b) => !drawn.has(b.name)).length;
+
+  // The check people care about is CI or the safety scan, not bot runs such as Dependabot.
+  const isCheck = (r: { name: string }) => /^(CI|Repo safety scan)$/.test(r.name);
+  const latest = runs.find((r) => isCheck(r) && r.status === 'completed') ?? runs.find((r) => isCheck(r)) ?? runs[0];
 
   return {
     repo,
@@ -257,6 +305,8 @@ export async function buildSnapshot(repo: string): Promise<Snapshot> {
     pulls,
     branches,
     limited,
+    graph,
+    graphSkipped,
   };
 }
 

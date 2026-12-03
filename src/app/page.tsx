@@ -1,4 +1,5 @@
 import { AutoRefresh } from '@/components/AutoRefresh';
+import { CommitGraph } from '@/components/CommitGraph';
 import { FrTable } from '@/components/FrTable';
 import { ago } from '@/lib/fr';
 import { REFRESH_SECONDS, hasToken, rate } from '@/lib/github';
@@ -138,6 +139,10 @@ function RepoView({ snap }: { snap: Snapshot }) {
         <Kpi label="PRs with conflicts" value={conflicts} hint={`${openPulls.length} open PRs`} />
         <Kpi label="Needs attention" value={attention.length} hint={`stale ${stale}+ days or far behind main`} />
       </div>
+
+      <Section title="Commit graph" note="Who committed what, and how the branches join main. Newest first.">
+        <CommitGraph graph={snap.graph} now={now} mainBranch={snap.defaultBranch} skipped={snap.graphSkipped} />
+      </Section>
 
       <Section
         title="FR progress"
