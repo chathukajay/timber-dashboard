@@ -1,0 +1,338 @@
+[
+  {
+    "fr": "FR-01",
+    "task": "Login with role-based access",
+    "owner": "Chathuka Jayasekara",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-02",
+    "task": "Create, deactivate, reset users",
+    "owner": "Chathuka Jayasekara",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-03",
+    "task": "Audit log",
+    "owner": "Sachintha Gethmini",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-04",
+    "task": "Company licences",
+    "owner": "Dulanja Balasooriya",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-05",
+    "task": "Felling permits",
+    "owner": "Dulanja Balasooriya",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-06",
+    "task": "Quota tracking",
+    "owner": "Salman Jawahir",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-07",
+    "task": "Expiry alerts",
+    "owner": "Salman Jawahir",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-08",
+    "task": "Transport permits",
+    "owner": "Sachithra Mihiran",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-09",
+    "task": "Permit documents and reports",
+    "owner": "Sachithra Mihiran",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-10",
+    "task": "Sites and lots",
+    "owner": "Madeeha Nawfer",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-11",
+    "task": "Tree survey",
+    "owner": "Madeeha Nawfer",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-12",
+    "task": "Tree approval workflow",
+    "owner": "Sangeetha Alagudhurai",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-13",
+    "task": "Protected species",
+    "owner": "Sangeetha Alagudhurai",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-14",
+    "task": "Replanting records",
+    "owner": "Ninuri Sathsini",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-15",
+    "task": "Felling work orders",
+    "owner": "Ninuri Sathsini",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-16",
+    "task": "Felled trees",
+    "owner": "Vinuri Sathma",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-17",
+    "task": "Log ID and QR tags",
+    "owner": "Vinuri Sathma",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-18",
+    "task": "Equipment, labour, safety",
+    "owner": "Giruwage Jayanee Shehara",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-19",
+    "task": "Offline field capture",
+    "owner": "Giruwage Jayanee Shehara",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-20",
+    "task": "Trips",
+    "owner": "Fathima Mafaza",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-21",
+    "task": "Delivery notes",
+    "owner": "Fathima Mafaza",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-22",
+    "task": "Reconciliation",
+    "owner": "Poorni Yasuththara",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-23",
+    "task": "Vehicles and drivers",
+    "owner": "Poorni Yasuththara",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-24",
+    "task": "Log receiving",
+    "owner": "Devni Dharmasooriya",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-25",
+    "task": "Processing orders",
+    "owner": "Devni Dharmasooriya",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-26",
+    "task": "Production output",
+    "owner": "K.G.R Madushani",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-27",
+    "task": "Machine usage",
+    "owner": "K.G.R Madushani",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-28",
+    "task": "Quality grading",
+    "owner": "Shahrul Haq",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-29",
+    "task": "Stock overview",
+    "owner": "Shahrul Haq",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-30",
+    "task": "Stock by location",
+    "owner": "D.G.K.L. Sansika",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-31",
+    "task": "Stock movements",
+    "owner": "D.G.K.L. Sansika",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-32",
+    "task": "Stock take and alerts",
+    "owner": "Pasindu Sehan Weerathunga",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-33",
+    "task": "Traceability",
+    "owner": "Pasindu Sehan Weerathunga",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-34",
+    "task": "Stock valuation",
+    "owner": "Mahesh Bandara",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-35",
+    "task": "Customers",
+    "owner": "Lasanda Imesh",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-36",
+    "task": "Quotations and orders",
+    "owner": "Lasanda Imesh",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-37",
+    "task": "Pricing",
+    "owner": "R.M.N.M. Ranathunga",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-38",
+    "task": "Dispatch",
+    "owner": "R.M.N.M. Ranathunga",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-39",
+    "task": "Invoicing and payments",
+    "owner": "Enushka Gunarathne",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-40",
+    "task": "Credit control",
+    "owner": "Enushka Gunarathne",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-41",
+    "task": "Returns and complaints",
+    "owner": "Mihiran Ashendra",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-42",
+    "task": "Customer portal",
+    "owner": "Mihiran Ashendra",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-43",
+    "task": "Export sales",
+    "owner": "Tilshan Ranasinghe",
+    "due": "2026-12-02"
+  },
+  {
+    "fr": "FR-44",
+    "task": "Suppliers and purchase orders",
+    "owner": "S.R.H.D. Rathnayaka",
+    "due": "2026-11-30"
+  },
+  {
+    "fr": "FR-45",
+    "task": "Goods received and payments",
+    "owner": "S.R.H.D. Rathnayaka",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-46",
+    "task": "Costing",
+    "owner": "Mahesh Bandara",
+    "due": "2026-12-11"
+  },
+  {
+    "fr": "FR-47",
+    "task": "Wages",
+    "owner": "Vishmi Wijesinghe",
+    "due": "2026-12-02"
+  },
+  {
+    "fr": "FR-48",
+    "task": "Accounting export",
+    "owner": "Tilshan Ranasinghe",
+    "due": "2026-12-15"
+  },
+  {
+    "fr": "FR-49",
+    "task": "Profitability",
+    "owner": "Vishmi Wijesinghe",
+    "due": "2026-12-15"
+  },
+  {
+    "fr": "FR-50",
+    "task": "Permit utilization report",
+    "owner": "Maryam Shahla",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-51",
+    "task": "Felling and production reports",
+    "owner": "Maryam Shahla",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-52",
+    "task": "Inventory and ageing",
+    "owner": "Pasindu Teshan",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-53",
+    "task": "Sales and receivables",
+    "owner": "Pasindu Teshan",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-54",
+    "task": "Traceability and audit report",
+    "owner": "Yasara Amarasinghe",
+    "due": "2026-11-26"
+  },
+  {
+    "fr": "FR-55",
+    "task": "Export and scheduled reports",
+    "owner": "Yasara Amarasinghe",
+    "due": "2026-12-04"
+  },
+  {
+    "fr": "FR-58",
+    "task": "Backup and configuration",
+    "owner": "Sachintha Gethmini",
+    "due": "2026-12-04"
+  }
+]

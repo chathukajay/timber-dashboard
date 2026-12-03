@@ -1,0 +1,182 @@
+:root {
+  --bg: #faf5ec;
+  --surface: #fffbf5;
+  --surface-2: #f4ecdd;
+  --border: #e6dacb;
+  --text: #2a1f18;
+  --muted: #594b3f;
+  --green: #2a6246;
+  --green-dark: #154934;
+  --amber: #f5a11b;
+  --ok-bg: #e3eee2;
+  --ok-fg: #285a3a;
+  --warn-bg: #fcead0;
+  --warn-fg: #6e3c0b;
+  --crit-bg: #fbe6e4;
+  --crit-fg: #8c1c2b;
+  --info-bg: #e3ecf5;
+  --info-fg: #1f4a73;
+  --neutral-bg: #ece6dc;
+  --neutral-fg: #4a3f35;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(42, 31, 24, 0.04), 0 4px 14px rgba(42, 31, 24, 0.05);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110e;
+    --surface: #1c1814;
+    --surface-2: #26201a;
+    --border: #3a3027;
+    --text: #f3ebde;
+    --muted: #c9bba8;
+    --green: #6fbf93;
+    --green-dark: #8fd3ad;
+    --ok-bg: #1f3a2b;
+    --ok-fg: #9ad8b4;
+    --warn-bg: #3d2d12;
+    --warn-fg: #f2c777;
+    --crit-bg: #40201f;
+    --crit-fg: #f3a7a2;
+    --info-bg: #1c2f44;
+    --info-fg: #9cc4ee;
+    --neutral-bg: #2d261f;
+    --neutral-fg: #d3c7b8;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--green-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+}
+
+code,
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.ok {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.badge.warn {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.badge.crit {
+  background: var(--crit-bg);
+  color: var(--crit-fg);
+}
+.badge.info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.badge.neutral {
+  background: var(--neutral-bg);
+  color: var(--neutral-fg);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-top: 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,38 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# environment files (never commit secrets - the GitHub token lives here or in Vercel)
+.env
+.env*.local
+
+# logs
+npm-debug.log*
+
+# vercel
+.vercel
+
+# AI assistant files stay local
+CLAUDE.md
+**/CLAUDE.md
+.claude/
+AGENTS.md
+**/AGENTS.md
+
+# OS / editor folders stay on each machine (never commit them)
+.DS_Store
+Thumbs.db
+*.pem
+.vscode/
+.idea/
+.vs/
+.fleet/
+.devcontainer/
+*.code-workspace
+*.swp
+*.swo
