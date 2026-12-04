@@ -3,23 +3,110 @@ import { CommitGraph } from '@/components/CommitGraph';
 import { FrTable } from '@/components/FrTable';
 import { ago } from '@/lib/fr';
 import { REFRESH_SECONDS, hasToken, rate } from '@/lib/github';
-import { buildSnapshot, staleLimit, type BranchRow, type FrRow, type Snapshot } from '@/lib/snapshot';
+import { GitHubError, buildSnapshot, staleLimit, type BranchRow, type FrRow, type Snapshot } from '@/lib/snapshot';
 
 // Rebuilt at most every 5 minutes; the browser also asks again every 5 minutes (AutoRefresh).
 export const revalidate = 300; // must be a literal number (same as REFRESH_SECONDS)
 
+const DEFAULT_REPOS = 'Timber-Management-System/timber-frontend,Timber-Management-System/timber-backend';
+
 const repos = () =>
-  (process.env.DASHBOARD_REPOS || 'Timber-Management-System/timber-frontend')
+  (process.env.DASHBOARD_REPOS || DEFAULT_REPOS)
     .split(',')
     .map((r) => r.trim())
     .filter((r) => /^[\w.-]+\/[\w.-]+$/.test(r));
 
-async function load(repo: string): Promise<{ repo: string; snap?: Snapshot; error?: string }> {
+type Loaded = { repo: string; snap?: Snapshot; error?: string; missing?: boolean };
+
+const percentMerged = (snap: Snapshot) =>
+  snap.frs.length ? Math.round((snap.frs.filter((f) => f.status === 'merged').length / snap.frs.length) * 100) : 0;
+
+async function load(repo: string): Promise<Loaded> {
   try {
     return { repo, snap: await buildSnapshot(repo) };
   } catch (e) {
+    // A repository that is not created yet (or not visible to the token) is waiting, not broken.
+    if (e instanceof GitHubError && e.status === 404) return { repo, missing: true };
     return { repo, error: e instanceof Error ? e.message : 'Could not load this repository' };
   }
+}
+
+function ProgressBar({
+  label,
+  percent,
+  detail,
+  state,
+}: {
+  label: string;
+  percent: number;
+  detail: string;
+  state?: 'waiting';
+}) {
+  return (
+    <div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 6 }}>
+        <span>{label}</span>
+        <span className="muted">{detail}</span>
+      </div>
+      <div
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+        aria-valuetext={`${percent}% - ${detail}`}
+        style={{ height: 12, borderRadius: 999, background: 'var(--border, #d0d5dd)', overflow: 'hidden' }}
+      >
+        <div
+          style={{
+            width: `${percent}%`,
+            height: '100%',
+            borderRadius: 999,
+            background:
+              state === 'waiting'
+                ? 'var(--warn-fg, #b54708)'
+                : percent === 100
+                  ? 'var(--ok-fg, #067647)'
+                  : 'var(--info-fg, #175cd3)',
+            transition: 'width 0.4s ease',
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function OverallProgress({ results }: { results: Loaded[] }) {
+  const parts = results.map((r) => ({
+    repo: r.repo,
+    name: r.repo.split('/')[1],
+    percent: r.snap ? percentMerged(r.snap) : 0,
+    detail: r.snap
+      ? `${r.snap.frs.filter((f) => f.status === 'merged').length} of ${r.snap.frs.length} FRs merged`
+      : r.missing
+        ? 'repository not created yet'
+        : 'could not load',
+    waiting: !r.snap,
+  }));
+  const overall = parts.length ? Math.round(parts.reduce((sum, p) => sum + p.percent, 0) / parts.length) : 0;
+  return (
+    <section className="card" style={{ padding: 16, marginTop: 16, display: 'grid', gap: 14 }}>
+      <ProgressBar
+        label="Overall progress"
+        percent={overall}
+        detail={`${overall}% - all repositories, UI and backend (a repo that does not exist yet counts as 0%)`}
+      />
+      {parts.map((p) => (
+        <ProgressBar
+          key={p.repo}
+          label={p.name}
+          percent={p.percent}
+          detail={`${p.percent}% - ${p.detail}`}
+          state={p.waiting ? 'waiting' : undefined}
+        />
+      ))}
+    </section>
+  );
 }
 
 function Kpi({ label, value, tone, hint }: { label: string; value: number | string; tone?: string; hint?: string }) {
@@ -313,6 +400,8 @@ export default async function Page() {
         </p>
       )}
 
+      <OverallProgress results={results} />
+
       {results.map((r) => (
         <div key={r.repo} style={{ marginTop: 24 }}>
           <h2 style={{ fontSize: '1.3rem' }}>
@@ -336,6 +425,11 @@ export default async function Page() {
               </>
             )}
           </h2>
+          {r.missing && (
+            <p className="muted" style={{ marginTop: 8 }}>
+              This repository does not exist yet. Its progress will appear here automatically once it is created.
+            </p>
+          )}
           {r.error && (
             <p
               className="card"
